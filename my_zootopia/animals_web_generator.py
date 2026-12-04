@@ -20,20 +20,29 @@ def load_animal_data() -> list[dict]:
     return animals
 
 
-def display_animal_info(animal: dict) -> None:
+def animal_info_list(animal_data: list[dict]) -> str:
+    animal_list: str = ""
+    for animal in animal_data:
+        animal_list += animal_info_card(animal)
+    return animal_list
+
+
+def animal_info_card(animal: dict) -> str:
     characteristics = animal.get("characteristics", {})
-    print("* " * 30)
-    print(f"Name: {animal['name']}")
-    print(f"Diet: {animal['characteristics']['diet']}")
-    print(f"Location: {', '.join(animal['locations'])}")
-    print(f"Type: {characteristics.get('type', '')}")
-    print("* " * 30)
+    card: str = ""
+    card += "<div class='animal_card'>\n"
+    card += f"Name: {animal['name']}\n"
+    card += f"Diet: {animal['characteristics']['diet']}\n"
+    card += f"Location: {', '.join(animal['locations'])}\n"
+    card += f"Type: {characteristics.get('type', '')}\n"
+    card += "</div>\n"
+    return card
 
 
 def main() -> None:
     animal_data = load_animal_data()
-    for animal in animal_data:
-        display_animal_info(animal)
+    animals_html = animal_info_list(animal_data)
+    print(animals_html)
 
 
 if __name__ == "__main__":
