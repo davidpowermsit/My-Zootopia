@@ -1,15 +1,9 @@
 # My-Zootopia
 
-[![Release](https://img.shields.io/github/v/release/davidpowermsit/My-Zootopia)](https://img.shields.io/github/v/release/davidpowermsit/My-Zootopia)
-[![Build status](https://img.shields.io/github/actions/workflow/status/davidpowermsit/My-Zootopia/main.yml?branch=main)](https://github.com/davidpowermsit/My-Zootopia/actions/workflows/main.yml?query=branch%3Amain)
-[![codecov](https://codecov.io/gh/davidpowermsit/My-Zootopia/branch/main/graph/badge.svg)](https://codecov.io/gh/davidpowermsit/My-Zootopia)
 [![Commit activity](https://img.shields.io/github/commit-activity/m/davidpowermsit/My-Zootopia)](https://img.shields.io/github/commit-activity/m/davidpowermsit/My-Zootopia)
 [![License](https://img.shields.io/github/license/davidpowermsit/My-Zootopia)](https://img.shields.io/github/license/davidpowermsit/My-Zootopia)
 
 HTML based catalogue of animals.
-
-- **Github repository**: <https://github.com/davidpowermsit/My-Zootopia/>
-- **Documentation** <https://davidpowermsit.github.io/My-Zootopia/>
 
 ## Getting started with your project
 
@@ -52,16 +46,6 @@ git add .
 git commit -m 'Fix formatting issues'
 git push origin main
 ```
-
-You are now ready to start development on your project!
-The CI/CD pipeline will be triggered when you open a pull request, merge to main, or when you create a new release.
-
-To finalize the set-up for publishing to PyPI, see [here](https://fpgmaas.github.io/cookiecutter-uv/features/publishing/#set-up-for-pypi).
-For activating the automatic documentation with MkDocs/Zensical, see [here](https://fpgmaas.github.io/cookiecutter-uv/features/docs_tool/#deploying-to-github-pages).
-To enable the code coverage reports, see [here](https://fpgmaas.github.io/cookiecutter-uv/features/codecov/).
-
-## Releasing a new version
-
 
 
 ---
