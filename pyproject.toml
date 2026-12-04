@@ -19,9 +19,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://davidpowermsit.github.io/My-Zootopia/"
 Repository = "https://github.com/davidpowermsit/My-Zootopia"
-Documentation = "https://davidpowermsit.github.io/My-Zootopia/"
+Documentation = "https://davidpowermsit.github.io/My-Zootopia/README.md"
+
+[project.scripts]
+zoo = "my_zootopia.animals_web_generator:main"
 
 [dependency-groups]
 dev = [
