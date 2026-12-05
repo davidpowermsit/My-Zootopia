@@ -13,8 +13,10 @@ web browser.
 
 ## Requirements
 
-- Python 3.10 or newer (the project pins 3.14 in `.python-version`)
-- [uv](https://docs.astral.sh/uv/) (recommended) for managing the environment
+- Python 3.10 or newer (the project pins 3.12.1 in `.python-version`)
+- [uv](https://docs.astral.sh/uv/) (recommended) for managing the environment.
+  If you don't have it yet, follow the
+  [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 
 The generator itself uses only the Python standard library. The development
 tools (pytest, ruff, mypy, pre-commit, tox) are installed by uv.
