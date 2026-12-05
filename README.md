@@ -3,50 +3,58 @@
 [![Commit activity](https://img.shields.io/github/commit-activity/m/davidpowermsit/My-Zootopia)](https://img.shields.io/github/commit-activity/m/davidpowermsit/My-Zootopia)
 [![License](https://img.shields.io/github/license/davidpowermsit/My-Zootopia)](https://img.shields.io/github/license/davidpowermsit/My-Zootopia)
 
-HTML based catalogue of animals.
+An HTML-based catalogue of animals.
 
-## Getting started with your project
+My-Zootopia reads animal data (name, diet, locations and type) from
+`my_zootopia/data/animals_data.json`, turns each animal into an HTML card, and
+inserts the cards into `my_zootopia/data/animals_template.html`. The finished
+page is written to `my_zootopia/data/animals.html`, which you can open in any
+web browser.
 
-### 1. Create a New Repository
+## Requirements
 
-First, create a repository on GitHub with the same name as this project, and then run the following commands:
+- Python 3.10 or newer (the project pins 3.14 in `.python-version`)
+- [uv](https://docs.astral.sh/uv/) (recommended) for managing the environment
+
+The generator itself uses only the Python standard library. The development
+tools (pytest, ruff, mypy, pre-commit, tox) are installed by uv.
+
+## Running the project
+
+### With uv (recommended)
 
 ```bash
-git init -b main
-git add .
-git commit -m "init commit"
-git remote add origin git@github.com:davidpowermsit/My-Zootopia.git
-git push -u origin main
+uv run zoo
 ```
 
-### 2. Set Up Your Development Environment
+uv creates the virtual environment on first run, then runs the generator.
 
-Then, install the environment and the pre-commit hooks with
+### With plain Python
+
+From the root of the repository:
+
+```bash
+python3 -m my_zootopia.animals_web_generator
+```
+
+Either way, open `my_zootopia/data/animals.html` in your browser to view the
+catalogue. This file is generated, so it is ignored by git.
+
+## Development
+
+Install the environment and the pre-commit hooks:
 
 ```bash
 make install
 ```
 
-This will also generate your `uv.lock` file
-
-### 3. Run the pre-commit hooks
-
-Initially, the CI/CD pipeline might be failing due to formatting issues. To resolve those run:
+Other useful commands:
 
 ```bash
-uv run pre-commit run -a
+make check   # lock file check, linting (pre-commit) and type checking (mypy)
+make test    # run the tests with pytest
+make help    # list all available make targets
 ```
-
-### 4. Commit the changes
-
-Lastly, commit the changes made by the two steps above to your repository.
-
-```bash
-git add .
-git commit -m 'Fix formatting issues'
-git push origin main
-```
-
 
 ---
 
