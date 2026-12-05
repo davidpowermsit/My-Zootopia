@@ -9,6 +9,7 @@ PLACEHOLDER = "__REPLACE_ANIMALS_INFO__"
 
 
 def load_animal_data() -> list[dict]:
+    """Load animals from the JSON file; return an empty list on error."""
     animals: list[dict] = []
     try:
         with open(JSON_FILE) as fileobj:
@@ -24,11 +25,13 @@ def load_animal_data() -> list[dict]:
 
 
 def animal_info_list(animal_data: list[dict]) -> str:
-    cards = "".join(animal_info_card(a) for a in animal_data)
+    """Return the HTML cards for all animals as one string."""
+    cards = "".join(serialize_animal(animal) for animal in animal_data)
     return cards
 
 
-def animal_info_card(animal: dict) -> str:
+def serialize_animal(animal: dict) -> str:
+    """Return an HTML <li> card for a single animal."""
     characteristics = animal.get("characteristics", {})
     name = animal.get("name", "")
     diet = characteristics.get("diet", "")
@@ -47,20 +50,34 @@ def animal_info_card(animal: dict) -> str:
     return card
 
 
+def load_template() -> str:
+    """Return the HTML template's contents, or an empty string on error."""
+    try:
+        with open(HTML_TEMP_FILE) as fileobj:
+            return fileobj.read()
+    except OSError:
+        print("animals_template.html not found")
+        return ""
+
+
+def write_html(content: str) -> None:
+    """Write the finished HTML to animals.html."""
+    try:
+        with open(HTML_FILE, "w") as fileobj:
+            fileobj.write(content)
+    except OSError as err:
+        print(f"Could not write animals.html: {err}")
+
+
 def main() -> None:
+    """Build animals.html by filling the template with animal cards."""
+    template = load_template()
+    if not template:
+        return
+
     animal_data = load_animal_data()
-    animal_list_items = animal_info_list(animal_data)
-    output = f'<ul class="cards">\n{animal_list_items}</ul>'
-
-    #  Make a copy of the template
-    with open(HTML_TEMP_FILE) as fileobj:
-        template = fileobj.read()
-
-    # replace the placeholder text with the htmn output
-    final_doc = template.replace(PLACEHOLDER, output)
-
-    with open(HTML_FILE, "w") as writeobj:
-        writeobj.write(final_doc)
+    cards = f'<ul class="cards">\n{animal_info_list(animal_data)}</ul>'
+    write_html(template.replace(PLACEHOLDER, cards))
 
 
 if __name__ == "__main__":
