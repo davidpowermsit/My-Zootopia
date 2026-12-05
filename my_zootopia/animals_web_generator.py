@@ -37,7 +37,7 @@ def animal_info_card(animal: dict) -> str:
 
     card = '<li class="cards__item">\n'
     card += f'  <div class="card__title">{name}</div>\n'
-    card += '  <ul class="card__details">\n'
+    card += '  <ul class="card__text">\n'
     card += f"    <li><strong>Diet:</strong> {diet}</li>\n"
     card += f"    <li><strong>Location:</strong> {locations}</li>\n"
     if animal_type:
